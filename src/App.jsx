@@ -6,6 +6,7 @@ import CinematicReveal from "./animations/CinematicReveal";
 import SmoothScroll from "./animations/SmoothScroll";
 import CursorSpotlight from "./animations/CursorSpotlight";
 
+import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -34,11 +35,12 @@ function App() {
 
   return (
     <>
-      {/* <SmoothScroll /> */}
+      <SmoothScroll />
       <CursorSpotlight />
+      <Header theme={theme} toggleTheme={toggleTheme} />
 
       <main className="cinematic-main">
-        <Hero theme={theme} toggleTheme={toggleTheme} />
+        <Hero />
 
         <CinematicReveal delay={0.05}>
           <About />

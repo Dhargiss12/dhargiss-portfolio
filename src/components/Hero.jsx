@@ -1,43 +1,57 @@
 
-import { motion } from "motion/react";
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import SkillsStrip from "./SkillsStrip";
 
-function Hero({ theme, toggleTheme }) {
-  const isDark = theme === "dark";
+function Hero() {
+  const reduceMotion = useReducedMotion();
+  const imageX = useSpring(useMotionValue(0), {
+    stiffness: 65,
+    damping: 20,
+  });
+  const imageY = useSpring(useMotionValue(0), {
+    stiffness: 65,
+    damping: 20,
+  });
+
+  const moveImage = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    imageX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 12);
+    imageY.set(((event.clientY - bounds.top) / bounds.height - 0.5) * 10);
+  };
+
+  const resetImage = () => {
+    imageX.set(0);
+    imageY.set(0);
+  };
 
   return (
     <section className="hero" id="home">
       <div className="hero-glow" />
       <div className="hero-grid" />
 
-      <button
-        className="theme-toggle"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${isDark ? "day" : "night"} mode`}
-        title={`Switch to ${isDark ? "day" : "night"} mode`}
-      >
-        {isDark ? <Moon size={19} /> : <Sun size={19} />}
-        <span>{isDark ? "Night mode" : "Day mode"}</span>
-        <span className="theme-switch-track">
-          <span className="theme-switch-thumb" />
-        </span>
-      </button>
-
       <div className="hero-container">
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 35 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9 }}
+          transition={{ duration: reduceMotion ? 0 : 0.9 }}
         >
           <div className="hero-status">
             <span className="status-dot" />
-            CYBERSECURITY STUDENT
+            DHARGISS V. <span className="hero-status-divider">/</span> CYBERSECURITY STUDENT
           </div>
 
           <h1 className="hero-name">
-            DHARGISS V
+            Security,
+            <em>by design.</em>
           </h1>
 
           <h2 className="hero-role">
@@ -86,19 +100,24 @@ function Hero({ theme, toggleTheme }) {
 
         <motion.div
           className="hero-visual"
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
+          transition={{ duration: reduceMotion ? 0 : 1, delay: 0.3 }}
+          onPointerMove={moveImage}
+          onPointerLeave={resetImage}
         >
           <div className="hologram-glow" />
 
-          <div className="hologram-frame">
+          <motion.div
+            className="hologram-frame"
+            style={{ x: imageX, y: imageY }}
+          >
             <img
               src="/images/cybersecurity-hologram.png"
               alt="Holographic cybersecurity shield and digital security interface"
               className="hologram-image"
             />
-          </div>
+          </motion.div>
 
           <div className="hologram-caption">
             <span className="status-dot" />
@@ -107,7 +126,10 @@ function Hero({ theme, toggleTheme }) {
         </motion.div>
       </div>
 
-     
+      <a className="hero-scroll-link" href="#about">
+        <span>Explore the portfolio</span>
+        <ArrowDown size={16} />
+      </a>
     </section>
   );
 }

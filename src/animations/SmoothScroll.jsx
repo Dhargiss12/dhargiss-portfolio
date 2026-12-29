@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useReducedMotion } from "motion/react";
 import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
@@ -6,7 +7,11 @@ import gsap from "gsap";
 gsap.registerPlugin(ScrollTrigger);
 
 function SmoothScroll() {
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
+    if (reduceMotion) return undefined;
+
     const lenis = new Lenis({
       duration: 1.2,
       smoothWheel: true,
@@ -27,7 +32,7 @@ function SmoothScroll() {
       gsap.ticker.remove(updateScroll);
       lenis.destroy();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return null;
 }

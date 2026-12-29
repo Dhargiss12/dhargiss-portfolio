@@ -1,122 +1,79 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
-import {
-  GraduationCap,
-  ShieldCheck,
-  Cloud,
-  Code2,
-} from "lucide-react";
+const aboutLines = [
+  "I'm a cybersecurity student passionate about understanding and securing digital systems.",
+  "I enjoy building security projects and exploring real-world vulnerabilities.",
+  "My interests span application security, detection engineering and cloud security.",
+  "Currently learning, building and researching ways to make technology more secure.",
+];
+
+const aboutHeading = Array.from("ABOUT ME");
 
 function About() {
-  const details = [
-    {
-      icon: GraduationCap,
-      label: "EDUCATION",
-      value: "B.Tech CSE – Cyber Security",
-    },
-    {
-      icon: ShieldCheck,
-      label: "CAREER GOAL",
-      value: "Security Engineer",
-    },
-    {
-      icon: Cloud,
-      label: "INTEREST",
-      value: "Cloud Security",
-    },
-    {
-      icon: Code2,
-      label: "APPROACH",
-      value: "Learn · Build · Improve",
-    },
-  ];
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section className="section" id="about">
+    <section className="section about-story" id="about" aria-label="About">
       <div className="section-container">
-        <div className="about-layout">
-          <motion.div
-            className="about-text"
-            initial={{ opacity: 0, y: 35 }}
+        <div className="about-story-grid">
+          <motion.h2
+            className="about-story-heading"
+            aria-label="ABOUT ME"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 110, damping: 24 }
+            }
           >
-           <h2 className="section-heading">ABOUT ME</h2>
+            {aboutHeading.map((character, index) => (
+              <motion.span
+                key={`${character}-${index}`}
+                className="about-heading-character"
+                aria-hidden="true"
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={
+                  reduceMotion
+                    ? { duration: 0 }
+                    : {
+                        type: "spring",
+                        stiffness: 140,
+                        damping: 25,
+                        delay: index * 0.035,
+                      }
+                }
+              >
+                {character === " " ? "\u00a0" : character}
+              </motion.span>
+            ))}
+          </motion.h2>
 
-         
-              <br />
-              <span className="accent-text">
-                Security defines my direction.
-              </span>
-            
-
-            <p>
-              I'm a Computer Science and Engineering student
-              specialising in Cyber Security, with a growing
-              interest in understanding how systems work,
-              where they become vulnerable, and how they can
-              be made more secure.
-            </p>
-
-            <p>
-              My learning journey combines hands-on security
-              labs, networking fundamentals, Python programming
-              and practical projects. I believe in building a
-              strong foundation through experimentation,
-              problem-solving and continuous improvement.
-            </p>
-
-            <p>
-              I'm particularly interested in Security
-              Engineering, Application Security and Cloud
-              Security, and I'm working towards becoming an
-              industry-ready security professional.
-            </p>
-
-            <div className="about-details">
-              {details.map((detail) => {
-                const Icon = detail.icon;
-
-                return (
-                  <div className="about-detail" key={detail.label}>
-                    <Icon size={21} />
-
-                    <div>
-                      <span>{detail.label}</span>
-                      <strong>{detail.value}</strong>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="about-visual"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="about-card">
-              <ShieldCheck size={45} strokeWidth={1.3} />
-
-              <h3>Learn with purpose.</h3>
-
-              <p>
-                Explore technology, understand security
-                challenges, build practical skills and keep
-                improving.
-              </p>
-
-              <div className="project-tags">
-                <span>SECURITY</span>
-                <span>ENGINEERING</span>
-                <span>CONTINUOUS LEARNING</span>
-              </div>
-            </div>
-          </motion.div>
+          <div className="about-story-copy">
+            {aboutLines.map((line, index) => (
+              <motion.p
+                key={line}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={
+                  reduceMotion
+                    ? { duration: 0 }
+                    : {
+                        type: "spring",
+                        stiffness: 100,
+                        damping: 24,
+                        delay: index * 0.07,
+                      }
+                }
+              >
+                {line}
+              </motion.p>
+            ))}
+          </div>
         </div>
       </div>
     </section>

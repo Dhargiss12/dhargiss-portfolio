@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 import {
   SiPython,
@@ -26,6 +26,8 @@ const skills = [
 ];
 
 function SkillsStrip() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="skills-strip">
       <p className="skills-label">TECHNOLOGIES & TOOLS</p>
@@ -38,13 +40,13 @@ function SkillsStrip() {
             <motion.div
               className="skill-item"
               key={skill.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.5,
-                delay: index * 0.08,
+                duration: reduceMotion ? 0 : 0.5,
+                delay: reduceMotion ? 0 : index * 0.08,
               }}
-              whileHover={{ y: -5, scale: 1.06 }}
+              whileHover={reduceMotion ? undefined : { y: -5, scale: 1.06 }}
               title={skill.name}
             >
               <Icon size={20} />
