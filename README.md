@@ -2,7 +2,7 @@
 
 My personal developer portfolio, built to showcase my technical skills, projects, certifications, and professional journey in Cybersecurity.
 
-🔗 **Live Website:** [Visit My Portfolio](YOUR_VERCEL_URL)
+🔗 **Live Website:** https://dhargiss-portfolio.vercel.app/
 
 ---
 
@@ -92,8 +92,8 @@ Production deployment is connected to GitHub, enabling automatic redeployment wh
 ## 📬 Connect With Me
 
 - **GitHub:** https://github.com/Dhargiss12
-- **LinkedIn:** [Add LinkedIn Profile]
-- **Portfolio:** [YOUR_VERCEL_URL]
+- **LinkedIn:**  https://www.linkedin.com/in/dhargiss/
+- **Portfolio:** https://dhargiss-portfolio.vercel.app/
 
 ---
 
